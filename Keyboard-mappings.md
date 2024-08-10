@@ -25,15 +25,17 @@ We're interested in:
 - The value between the brackets of `Some`, which is the one to use in the key property of the mapping
 - The boolean properties in `ModifiersState`, which indicate which modifiers to add in the mods property of the mapping (these can be concatenated using the `|` character)
 
-The value for the `chars` property of each entry in `key_bindings:` can be any text string and supports both hexadecimal (`\xNN`) and unicode (`\uNNNN`) escapes:
+The value for the `chars` property of each entry in `key_bindings:` can be any
+text string and supports unicode (`\UNNNNNNNN`) escapes:
 
-```yml
+```toml
+[keyboard]
+bindings = [
   # Insert the `[` character
-  - { key: LBracket, mods: Alt, chars: "[" }
+  { key = "LBracket", mods = "Alt", chars = "[" },
   # Send the Ctrl+C control using its hex value...
-  - { key: T, mods: Control|Shift, chars: "\x03" }
-  # ... or using its unicode value
-  - { key: T, mods: Control|Shift, chars: "\u0003" }
+  { key = "T", mods = "Control|Shift", chars = "\U00000003" }
+]
 ```
 
 ### The `virtual_keycode` is `None`
@@ -42,6 +44,6 @@ If Alacritty is not able to find the correct keycode for the pressed key, it mig
 
 The scancode is also printed in the output of `--print-events` and can be used directly in the `key` field of a mapping:
 
-```yml
-  - { key: 33, mods: Alt, chars: "[" }
+```toml
+  { key = "33", mods = "Alt", chars = "[" }
 ```
